@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fff1f5">
+<title>给雅晴的一封小小来信</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #654c5b;
+    background:
+        radial-gradient(circle at 15% 15%, #ffe0eb 0, transparent 32%),
+        radial-gradient(circle at 85% 80%, #f8dce9 0, transparent 35%),
+        linear-gradient(145deg, #fff9fb, #fff0f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    overflow-x: hidden;
+}
+body::before,
+body::after {
+    content: "✧";
+    position: fixed;
+    color: rgba(213, 139, 169, 0.35);
+    font-size: 42px;
+    pointer-events: none;
+}
+body::before {
+    top: 10%;
+    left: 8%;
+}
+body::after {
+    right: 9%;
+    bottom: 12%;
+    font-size: 30px;
+}
+.container {
+    width: 100%;
+    max-width: 460px;
+    min-height: 480px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 38px 25px;
+    box-shadow: 0 15px 45px rgba(177, 113, 142, 0.13);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.container::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(255, 218, 232, 0.3);
+    border-radius: 50%;
+    top: -110px;
+    right: -65px;
+    pointer-events: none;
+}
+.page {
+    display: none;
+    animation: fadeIn 0.65s ease;
+    position: relative;
+    z-index: 1;
+}
+.page.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.small-title {
+    color: #c78ba5;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+h1 {
+    color: #9d627e;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    letter-spacing: 2px;
+}
+h2 {
+    color: #a66d88;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+p {
+    font-size: 15px;
+    line-height: 2.1;
+    color: #806878;
+    margin-bottom: 20px;
+    text-align: center;
+}
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #efd2df;
+    border-radius: 13px;
+    background: #fffafd;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+    color: #76566a;
+    margin: 12px 0 18px;
+}
+input:focus {
+    border-color: #d99bb6;
+    box-shadow: 0 0 0 3px rgba(217, 155, 182, 0.12);
+}
+button {
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #eab6ca, #d99ab5);
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(202, 133, 162, 0.18);
+    transition: transform 0.2s, opacity 0.2s;
+}
+button:active {
+    transform: scale(0.97);
+}
+button.secondary {
+    background: #fff3f7;
+    color: #ae7892;
+    border: 1px solid #f0d8e2;
+    box-shadow: none;
+}
+.message {
+    min-height: 24px;
+    color: #c77b9b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+.divider {
+    width: 55px;
+    height: 2px;
+    background: #edc5d6;
+    margin: 22px auto;
+    border-radius: 5px;
+}
+.poem {
+    margin: 22px 0;
+    padding: 20px 10px;
+    background: rgba(255, 242, 247, 0.8);
+    border-radius: 16px;
+    border: 1px solid #f5e0e9;
+}
+.poem p {
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 18px;
+    line-height: 2.2;
+    letter-spacing: 2px;
+    color: #95647d;
+    margin: 0;
+}
+.signature {
+    color: #bd829e;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+.heart {
+    color: #dc9db7;
+    font-size: 22px;
+    margin: 12px 0;
+}
+.footer {
+    color: #c5a2b2;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+@media (max-width: 380px) {
+    .container {
+        padding: 30px 19px;
+        min-height: 450px;
+    }
+    h1 {
+        font-size: 22px;
+    }
+    p {
+        font-size: 14px;
+    }
+    .poem p {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- 第1页：欢迎 -->
+    <section class="page active" id="page1">
+        <div class="small-title">A LITTLE SURPRISE FOR YOU</div>
+        <div class="heart">♡</div>
+        <h1>欢迎来到这个小小的故事</h1>
+        <p>
+            在故事开始之前，<br>
+            先完成一个小小的验证吧。
+        </p>
+        <div class="divider"></div>
+        <p>请输入屏幕前女主人公姓名的缩写（大写）</p>
+        <input id="name" type="text" placeholder="请输入三个大写字母"
+               maxlength="10" autocomplete="off">
+        <button onclick="verifyName()">确认身份</button>
+        <div class="message" id="msg1"></div>
+    </section>
+    <!-- 第2页：初次相遇 -->
+    <section class="page" id="page2">
+        <div class="small-title">OUR FIRST MEETING</div>
+        <h1>故事的开始</h1>
+        <p>
+            还记得我们第一次相遇的日子吗？<br>
+            那一天，似乎也变得有些特别。
+        </p>
+        <div class="divider"></div>
+        <h2>我们是哪一天在 CF 遇见的？</h2>
+        <button class="secondary" onclick="answerDate(false)">11.08</button>
+        <button class="secondary" onclick="answerDate(true)">11.11</button>
+        <button class="secondary" onclick="answerDate(false)">11.15</button>
+        <div class="message" id="msg2"></div>
+    </section>
+    <!-- 第3页：相遇回忆 -->
+    <section class="page" id="page3">
+        <div class="small-title">A MEMORY TO KEEP</div>
+        <h1>关于那一天</h1>
+        <div class="divider"></div>
+        <p>
+            打匹配遇到你，<br>
+            你的一句“难道说”，<br>
+            让我回忆了很久很久。
+        </p>
+        <p>
+            也正是因为那次相遇，<br>
+            才有了后来加你 QQ 的故事。
+        </p>
+        <div class="heart">♡</div>
+        <button onclick="showPage(4)">继续往下看看</button>
+    </section>
+    <!-- 第4页：游戏ID验证 -->
+    <section class="page" id="page4">
+        <div class="small-title">ANOTHER LITTLE QUESTION</div>
+        <h1>再考考你</h1>
+        <p>
+            既然已经认识这么久了，<br>
+            那你应该还记得我的游戏 ID 吧？
+        </p>
+        <div class="divider"></div>
+        <h2>我的游戏 ID 是什么？</h2>
+        <button class="secondary" onclick="answerID(false)">孤独的旅人</button>
+        <button class="secondary" onclick="answerID(true)">情绪子弹</button>
+        <button class="secondary" onclick="answerID(false)">晚风与你</button>
+        <div class="message" id="msg4"></div>
+    </section>
+    <!-- 第5页：心里话 -->
+    <section class="page" id="page5">
+        <div class="small-title">SOMETHING I WANT TO SAY</div>
+        <h1>想对你说的话</h1>
+        <div class="divider"></div>
+        <p>
+            和你一起玩游戏的日子，<br>
+            总是让我觉得很开心。
+        </p>
+        <p>
+            有时候你会比较敏感，<br>
+            也容易因为一些小事而内耗。
+        </p>
+        <p>
+            其实希望你能多关心一下自己，<br>
+            不要总是为难自己，<br>
+            不开心的时候也别一个人扛着。
+        </p>
+        <p>
+            希望你能一直做自己，<br>
+            轻松一点，快乐一点。
+        </p>
+        <div class="heart">♡</div>
+        <button onclick="showPage(6)">下一页</button>
+    </section>
+    <!-- 第6页：帅不帅 -->
+    <section class="page" id="page6">
+        <div class="small-title">ONE LAST QUESTION</div>
+        <h1>轮到我问你啦</h1>
+        <p>
+            认识这么久，<br>
+            不知道你对我的印象怎么样呢？
+        </p>
+        <div class="divider"></div>
+        <h2>你觉得我帅不帅？</h2>
+        <button class="secondary" onclick="answerHandsome(true)">当然帅！</button>
+        <button class="secondary" onclick="answerHandsome(false)">不帅</button>
+        <div class="message" id="msg6"></div>
+    </section>
+    <!-- 第7页：相遇的意义 -->
+    <section class="page" id="page7">
+        <div class="small-title">A SPECIAL ENCOUNTER</div>
+        <h1>关于我们的相遇</h1>
+        <div class="divider"></div>
+        <p>
+            遇见你，<br>
+            是我这一年中最幸运的事情。
+        </p>
+        <p>
+            生活里有很多不经意的相遇，<br>
+            但有些相遇，值得被认真记住。
+        </p>
+        <p>
+            我从不后悔和你相遇，<br>
+            也希望以后的日子里，<br>
+            我们还能一起创造更多美好的回忆。
+        </p>
+        <div class="heart">♡</div>
+        <button onclick="showPage(8)">看看最后的小小愿望</button>
+    </section>
+    <!-- 第8页：新年愿望与藏头诗 -->
+    <section class="page" id="page8">
+        <div class="small-title">HAPPY NEW YEAR · 2027</div>
+        <h1>新岁寄愿</h1>
+        <div class="divider"></div>
+        <div class="poem">
+            <p>学业精进常欢悦</p>
+            <p>前程顺遂皆如愿</p>
+            <p>愿把寻常皆珍惜</p>
+            <p>年年岁岁常相伴</p>
+        </div>
+        <p>
+            希望新的一年，<br>
+            你能收获成长，也收获快乐。<br>
+            愿你所期待的事情，都能慢慢实现。
+        </p>
+        <div class="heart">♡</div>
+        <p>谢谢你，ZYQ。</p>
+        <button onclick="showSecret()">还有一首诗，想送给你</button>
+        <div id="secret" style="display:none;">
+            <div class="divider"></div>
+            <h2>《赠雅晴》</h2>
+            <div class="poem">
+                <p>我把相逢记心间</p>
+                <p>爱随星月照窗前</p>
+                <p>雅意如风添笑颜</p>
+                <p>晴光伴你度新年</p>
+            </div>
+            <p style="font-size:13px;">
+                有些心意，藏在字里行间。<br>
+                如果你发现了这个小秘密，<br>
+                就当作是我藏起来的一点心意吧。
+            </p>
+            <div class="signature">
+                愿新的一年，仍有幸与你并肩。
+            </div>
+        </div>
+        <div class="footer">A LITTLE STORY · JUST FOR YOU</div>
+        <button class="secondary" onclick="showPage(1)">从头再看一遍</button>
+    </section>
+</div>
+<script>
+function showPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+    const target = document.getElementById("page" + number);
+    if (target) {
+        target.classList.add("active");
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+}
+function verifyName() {
+    const input = document.getElementById("name");
+    const value = input.value.trim().toUpperCase();
+    const message = document.getElementById("msg1");
+    if (value === "ZYQ") {
+        message.textContent = "验证成功，欢迎女主人公！♡";
+        setTimeout(() => showPage(2), 800);
+    } else {
+        message.textContent = "好像不太对哦，再想一想吧～";
+    }
+}
+function answerDate(correct) {
+    const message = document.getElementById("msg2");
+    if (correct) {
+        message.textContent = "答对啦！这一天值得记住。♡";
+        setTimeout(() => showPage(3), 900);
+    } else {
+        message.textContent = "再仔细回忆一下嘛～";
+    }
+}
+function answerID(correct) {
+    const message = document.getElementById("msg4");
+    if (correct) {
+        message.textContent = "没错，就是它！";
+        setTimeout(() => showPage(5), 900);
+    } else {
+        message.textContent = "不对不对，再猜猜看～";
+    }
+}
+function answerHandsome(correct) {
+    const message = document.getElementById("msg6");
+    if (correct) {
+        message.textContent = "哈哈，看来我们的审美很一致！";
+        setTimeout(() => showPage(7), 1000);
+    } else {
+        message.textContent = "这个答案不予通过，请重新考虑！";
+    }
+}
+function showSecret() {
+    const secret = document.getElementById("secret");
+    secret.style.display = "block";
+    secret.style.animation = "fadeIn 1s ease";
+    secret.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+// 在姓名输入框中按回车，也可以提交验证
+document.getElementById("name").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        verifyName();
+    }
+});
+</script>
+</body>
+</html>
